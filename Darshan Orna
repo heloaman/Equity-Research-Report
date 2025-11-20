@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Darshan Orna Ltd | Equity Infographic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .stat-card {
+            background-color: #ffffff;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .section-card {
+            background-color: #ffffff;
+            border-radius: 0.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            padding: 1.5rem;
+        }
+        .flow-box {
+            background-color: #F3F4F6;
+            border: 2px solid #577590;
+            color: #577590;
+            font-weight: 600;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            min-width: 200px;
+        }
+        .flow-arrow {
+            font-size: 2.5rem;
+            color: #577590;
+            margin: 0 1rem;
+            transform: rotate(90deg);
+        }
+        @media (min-width: 768px) {
+            .flow-arrow {
+                transform: rotate(0deg);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-7xl">
+
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold mb-2" style="color: #577590;">Darshan Orna Ltd (BSE: 539884)</h1>
+            <p class="text-xl text-gray-600">Equity Research Infographic | As of November 20, 2025</p>
+        </header>
+
+        <section class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mb-12">
+            <div class="stat-card">
+                <span class="text-sm text-gray-500">Current Price</span>
+                <p class="text-4xl font-bold" style="color: #43AA8B;">₹3.26</p>
+            </div>
+            <div class="stat-card">
+                <span class="text-sm text-gray-500">Market Cap</span>
+                <p class="text-4xl font-bold" style="color: #577590;">₹32.6 Cr</p>
+            </div>
+            <div class="stat-card">
+                <span class="text-sm text-gray-500">1-Month Gain</span>
+                <p class="text-4xl font-bold" style="color: #90BE6D;">+25%</p>
+            </div>
+            <div class="stat-card">
+                <span class="text-sm text-gray-500">Analyst Rating</span>
+                <p class="text-4xl font-bold" style="color: #F94144;">HIGH RISK</p>
+            </div>
+        </section>
+
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+            <div class="section-card">
+                <h2 class="text-2xl font-bold mb-4" style="color: #577590;">Analyst Rating: Neutral / High Risk</h2>
+                <p class="text-gray-700 leading-relaxed">
+                    Our neutral/high-risk rating is based on conflicting data. While the stock shows strong short-term momentum driven by a 1:1 Rights Issue, the fundamental picture remains fragile. The company suffers from extreme revenue volatility, paper-thin margins, and a concerningly low promoter holding. This stock is currently suitable only for aggressive traders; long-term investors should await clear signs of operational stability.
+                </p>
+            </div>
+            <div class="section-card">
+                <h2 class="text-2xl font-bold mb-4" style="color: #577590;">Key Takeaways (Q2 FY26)</h2>
+                <ul class="list-disc list-inside text-gray-700 space-y-2">
+                    <li><strong class="text-gray-900">Volatile Top-Line:</strong> Revenue saw a 155% YoY increase but a sharp 57% sequential (QoQ) decline.</li>
+                    <li><strong class="text-gray-900">Rights Issue Focus:</strong> A 1:1 Rights Issue at ₹3.00/share is driving speculative interest.</li>
+                    <li><strong class="text-gray-900">Thin Profitability:</strong> Net Profit for the quarter was minimal at ₹0.24 Cr, with margins below 4%.</li>
+                    <li><strong class="text-gray-900">Ownership Red Flag:</strong> Promoter holding is low at 30.4%, with zero institutional (FII/DII) ownership.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="mb-12">
+            <div class="section-card text-center">
+                 <h2 class="text-3xl font-bold mb-4" style="color: #577590;">Quarterly Performance Deep Dive</h2>
+                 <p class="text-gray-700 max-w-3xl mx-auto mb-8">
+                    The company's financial performance is defined by extreme volatility. While Q2 revenue showed massive year-over-year growth from a low base, it collapsed sequentially from Q1. This erratic top-line makes consistent profitability a significant challenge, even as EBITDA margins showed a slight recovery in the last quarter.
+                 </p>
+                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-2">Quarterly Revenue & Net Profit (₹ Cr)</h3>
+                        <p class="text-sm text-gray-600 mb-4">Highlights the massive revenue swing from Q1 to Q2 and the consistently thin profit layer.</p>
+                        <div class="chart-container">
+                            <canvas id="revenuePatChart"></canvas>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold mb-2">Quarterly EBITDA Margin (%)</h3>
+                        <p class="text-sm text-gray-600 mb-4">Margin recovered from a Q1 low but remains unstable, reflecting the lack of operational consistency.</p>
+                        <div class="chart-container">
+                            <canvas id="ebitdaMarginChart"></canvas>
+                        </div>
+                    </div>
+                 </div>
+            </div>
+        </section>
+
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+            <div class="section-card">
+                <h2 class="text-2xl font-bold mb-4" style="color: #577590;">Ownership & Risk Profile</h2>
+                <p class="text-gray-700 mb-4">
+                    A significant red flag is the ownership structure. Promoter holding is low at just 30.4%, and there is a complete absence of institutional investors (FIIs/DIIs), indicating a lack of confidence from "smart money." The remaining 69.6% is held by the public, contributing to the stock's high volatility.
+                </p>
+                <div class="chart-container" style="height: 300px; max-height: 350px;">
+                    <canvas id="ownershipChart"></canvas>
+                </div>
+            </div>
+            <div class="section-card">
+                <h2 class="text-2xl font-bold mb-4" style="color: #577590;">Valuation & Key Ratios</h2>
+                <p class="text-gray-700 mb-6">
+                    Valuation appears stretched given the erratic growth and micro-cap risks. The P/E ratio is high, while the Return on Equity (ROE) is significantly below the cost of capital, indicating inefficient profit generation.
+                </p>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="stat-card p-4">
+                        <span class="text-sm text-gray-500">P/E Ratio</span>
+                        <p class="text-3xl font-bold" style="color: #F94144;">~54x</p>
+                    </div>
+                    <div class="stat-card p-4">
+                        <span class="text-sm text-gray-500">P/B Ratio</span>
+                        <p class="text-3xl font-bold" style="color: #F3722C;">0.93x</p>
+                    </div>
+                    <div class="stat-card p-4">
+                        <span class="text-sm text-gray-500">Return on Equity</span>
+                        <p class="text-3xl font-bold" style="color: #F94144;">2.37%</p>
+                    </div>
+                    <div class="stat-card p-4">
+                        <span class="text-sm text-gray-500">Debt/Equity</span>
+                        <p class="text-3xl font-bold" style="color: #90BE6D;">0.32x</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-12">
+            <div class="section-card">
+                <h2 class="text-3xl font-bold text-center mb-4" style="color: #577590;">Future Catalysts</h2>
+                <p class="text-gray-700 max-w-3xl mx-auto text-center mb-8">
+                    The company's near-term future hinges on three key events. The successful completion of the rights issue is critical for funding, which will be immediately tested by Q3 festive demand. Long-term, investors must watch for any sign of promoter confidence.
+                </p>
+                <div class="flex flex-col md:flex-row justify-around items-center space-y-4 md:space-y-0 md:space-x-4">
+                    <div class="flow-box">
+                        <span class="text-sm">Near-Term (Nov '25)</span>
+                        <p>1. Rights Issue Completion (~₹15 Cr Infusion)</p>
+                    </div>
+                    <div class="flow-arrow">➔</div>
+                    <div class="flow-box">
+                        <span class="text-sm">Near-Term (Q3 FY26)</span>
+                        <p>2. Q3 Festive & Wedding Season Demand</p>
+                    </div>
+                    <div class="flow-arrow">➔</div>
+                    <div class="flow-box">
+                        <span class="text-sm">Long-Term</span>
+                        <p>3. Promoter Stake Stabilization</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center text-gray-500 text-xs mt-12">
+            <p>Disclaimer: This infographic is based on the equity research report dated November 20, 2025. It is for informational purposes only and does not constitute financial advice. The stock is a Micro-cap with high volatility.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        window.onload = function() {
+            
+            const tooltipCallbacks = {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            };
+
+            const chartOptions = {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    tooltip: {
+                        callbacks: tooltipCallbacks
+                    },
+                    legend: {
+                        position: 'bottom',
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            font: {
+                                family: "'Inter', sans-serif"
+                            }
+                        }
+                    },
+                    x: {
+                        ticks: {
+                            font: {
+                                family: "'Inter', sans-serif"
+                            }
+                        }
+                    }
+                }
+            };
+            
+            var revenueCtx = document.getElementById('revenuePatChart').getContext('2d');
+            new Chart(revenueCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Q2 FY25', 'Q1 FY26', 'Q2 FY26'],
+                    datasets: [
+                        {
+                            label: 'Revenue (Cr)',
+                            data: [2.47, 14.78, 6.31],
+                            backgroundColor: '#43AA8B',
+                        },
+                        {
+                            label: 'Net Profit (Cr)',
+                            data: [0.22, 0.21, 0.24],
+                            backgroundColor: '#90BE6D',
+                        }
+                    ]
+                },
+                options: chartOptions
+            });
+
+            var ebitdaCtx = document.getElementById('ebitdaMarginChart').getContext('2d');
+            new Chart(ebitdaCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Q2 FY25', 'Q1 FY26', 'Q2 FY26'],
+                    datasets: [{
+                        label: 'EBITDA Margin (%)',
+                        data: [9.72, 1.90, 5.63],
+                        borderColor: '#F3722C',
+                        backgroundColor: 'rgba(243, 114, 44, 0.1)',
+                        fill: true,
+                        tension: 0.1
+                    }]
+                },
+                options: chartOptions
+            });
+
+            var ownershipCtx = document.getElementById('ownershipChart').getContext('2d');
+            new Chart(ownershipCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: [['Promoter &', 'Promoter Group'], 'Public Holding'],
+                    datasets: [{
+                        data: [30.4, 69.6],
+                        backgroundColor: [
+                            '#577590',
+                            '#F9C74F'
+                        ],
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        tooltip: {
+                            callbacks: tooltipCallbacks
+                        },
+                        legend: {
+                            position: 'bottom',
+                        }
+                    }
+                }
+            });
+        };
+    </script>
+
+</body>
+</html>
